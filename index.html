@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>연제배움 이어달리기</title>
-<meta name="claude:search" content="한 장짜리 평생학습 개선 기획서. 경로당 어르신 대상 AI·스마트폰 교육을 1회성 강의에서 6주 참여형 실습과 반복 과정으로 바꾸는 계획을 배경, 대상, 내용, 기대효과 네 항목으로 정리했다. 이어달리기 트랙 그림 위에 6주 과정과 다음 기수로 넘기는 바통을 표시한 A4 인쇄용 문서.">
+<meta name="claude:search" content="한 장짜리 평생학습 개선 기획서. 경로당 어르신 대상 AI·스마트폰 교육을 1회성 강의에서 6주 참여형 실습과 반복 과정으로 바꾸는 계획을 배경, 대상, 내용, 기대효과 네 항목으로 정리했다. 이어달리기 트랙의 주차 번호나 표의 줄을 누르면 그 주의 활동이 보이고, 항목 이동 버튼과 PDF 내려받기 버튼이 있는 A4 인쇄용 문서.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -55,11 +55,30 @@ tr.last td{background:var(--tint)}
 .eff h3{margin:0 0 3px;font-size:14.5px;font-weight:700}
 .eff p{margin:0;font-size:13px;line-height:1.5;color:var(--soft)}
 .eff:last-child{border-top-color:var(--red);background:var(--tint)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 36px 0}
+.nav a,.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font:600 15px "Noto Sans KR",sans-serif;background:var(--paper);cursor:pointer}
+.nav a:hover,.btn:hover{border-color:var(--red);color:var(--red)}
+.nav a:focus-visible,.btn:focus-visible,.stn:focus-visible,#weeks tr:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.nav .pdf{background:var(--red);border-color:var(--red);color:#fff}
+.nav .pdf:hover{color:#fff;filter:brightness(1.08)}
+.stn{cursor:pointer}
+.stn:focus:not(:focus-visible),#weeks tr:focus:not(:focus-visible){outline:none}
+.stn:hover circle+circle{fill:var(--yel)}
+.stn.on circle+circle{fill:var(--yel);stroke-width:3.5}
+.detail{margin:6px 36px 0;padding:12px 16px;border-left:5px solid var(--yel);background:var(--btint);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.detail .wk{grid-row:span 3;font:800 28px/1 "Gothic A1",sans-serif;color:var(--red)}
+.detail b{color:var(--blue);margin-right:6px}
+#weeks tr{cursor:pointer}
+#weeks tr:hover td{background:var(--btint)}
+#weeks tr.on td{background:light-dark(#fff4cc,#3a3214)}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+section{scroll-margin-top:12px}
+.hint{font-size:13px;color:var(--soft);margin:4px 36px 0}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:14px;padding-top:9px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
 @media(max-width:720px){.effects{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){body{padding:0}.head{grid-template-columns:1fr;padding:22px 16px}.meta{text-align:left}h1{font-size:34px}.lead,.body{padding-left:16px;padding-right:16px}.fig{margin:4px 6px 0;height:130px}.two{grid-template-columns:1fr;gap:0}table{font-size:13px}th,td{padding:5px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:6px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;text-align:left;white-space:nowrap}}
+@media(max-width:600px){.nav{padding:12px 16px 0}.detail{margin:6px 16px 0}.hint{margin:4px 16px 0}body{padding:0}.head{grid-template-columns:1fr;padding:22px 16px}.meta{text-align:left}h1{font-size:34px}.lead,.body{padding-left:16px;padding-right:16px}.fig{margin:4px 6px 0;height:130px}.two{grid-template-columns:1fr;gap:0}table{font-size:13px}th,td{padding:5px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:6px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;text-align:left;white-space:nowrap}}
 @page{size:A4;margin:0}
-@media print{:root{color-scheme:light}body{background:#fff;padding:0;font-size:12.6px}.sheet{max-width:none;width:210mm;min-height:297mm;box-shadow:none}.head{padding:20px 30px 16px}h1{font-size:38px}.sub{font-size:13.5px}.meta{font-size:12px}.meta b{font-size:14px}.lead{padding:12px 30px 0;font-size:14px}.fig{height:128px;margin:2px 16px 0}.body{padding:0 30px 16px}h2{font-size:15.5px;margin:10px 0 5px}h2 i{width:22px;height:22px;font-size:12.5px}table{font-size:12px}th{padding:4px 7px}td{padding:3px 7px}.how li{font-size:11.5px}.eff h3{font-size:13px}.eff p{font-size:11.5px}.foot{font-size:11px;margin-top:10px}.head,th,tr.last td,.eff,h2 i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.nav,.detail,.hint{display:none!important}#weeks tr.on td,#weeks tr:hover td{background:none}:root{color-scheme:light}body{background:#fff;padding:0;font-size:12.6px}.sheet{max-width:none;width:210mm;min-height:297mm;box-shadow:none}.head{padding:20px 30px 16px}h1{font-size:38px}.sub{font-size:13.5px}.meta{font-size:12px}.meta b{font-size:14px}.lead{padding:12px 30px 0;font-size:14px}.fig{height:128px;margin:2px 16px 0}.body{padding:0 30px 16px}h2{font-size:15.5px;margin:10px 0 5px}h2 i{width:22px;height:22px;font-size:12.5px}table{font-size:12px}th{padding:4px 7px}td{padding:3px 7px}.how li{font-size:11.5px}.eff h3{font-size:13px}.eff p{font-size:11.5px}.foot{font-size:11px;margin-top:10px}.head,th,tr.last td,.eff,h2 i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -73,14 +92,21 @@ tr.last td{background:var(--tint)}
     <div class="meta"><b>작성자 신상령</b>2026년 12월</div>
   </header>
 
+  <nav class="nav" aria-label="기획서 항목">
+    <a href="#s1">1 배경</a><a href="#s2">2 대상</a><a href="#s3">3 내용</a><a href="#s4">4 기대효과</a>
+    <a class="pdf" id="pdf" href="연제배움_이어달리기_기획서.pdf" target="_blank" rel="noopener" hidden>PDF 내려받기</a>
+  </nav>
+
   <p class="lead">강사가 설명하는 <strong>1회성 강의</strong>를, 어르신이 직접 해보고 이웃에게 가르치는 <strong>6주 실습·반복 과정</strong>으로 바꿉니다. 수료한 어르신은 다음 기수의 도우미가 되어 배움의 바통을 이어 갑니다.</p>
 
-  <div class="fig" aria-label="6주 이어달리기 트랙: 1주 내 폰과 친해지기부터 6주 내가 선생님까지, 수료 어르신이 다음 기수에 바통을 넘김"><svg id="track" role="img"></svg></div>
+  <div class="fig" aria-label="6주 이어달리기 트랙: 1주 내 폰과 친해지기부터 6주 내가 선생님까지, 수료 어르신이 다음 기수에 바통을 넘김"><svg id="track"></svg></div>
+  <p class="hint">트랙의 주차 번호나 아래 표의 줄을 누르면 그 주에 하는 일을 볼 수 있습니다.</p>
+  <div class="detail" id="detail" aria-live="polite"></div>
 
   <div class="body">
     <div class="two">
       <section>
-        <h2><i>1</i>배경</h2>
+        <h2 id="s1"><i>1</i>배경</h2>
         <ul>
           <li>스마트폰 사용이 어려운 어르신은 병원 예약, 가족 연락, 정보 검색에서 뒤처지고, AI 서비스가 늘며 <b>디지털 정보격차</b>가 더 커지고 있습니다.</li>
           <li>기존 교육은 <b>강사 중심 1회성 강의</b>여서, 듣는 순간엔 이해해도 집에 가면 잊고 혼자 다시 해보지 못합니다.</li>
@@ -89,7 +115,7 @@ tr.last td{background:var(--tint)}
         </ul>
       </section>
       <section>
-        <h2><i>2</i>대상</h2>
+        <h2 id="s2"><i>2</i>대상</h2>
         <dl class="facts">
           <dt>대상</dt><dd>연제구 관내 경로당을 이용하는 65세 이상, 스마트폰 사용이 어려운 어르신</dd>
           <dt>규모</dt><dd>경로당 1곳당 1개 반, 반당 10~12명</dd>
@@ -101,7 +127,7 @@ tr.last td{background:var(--tint)}
     </div>
 
     <section>
-      <h2><i>3</i>내용</h2>
+      <h2 id="s3"><i>3</i>내용</h2>
       <div class="scroll">
         <table class="stack">
           <thead><tr><th>주차</th><th>주제</th><th>직접 해보기</th><th>이웃 미션</th></tr></thead>
@@ -119,7 +145,7 @@ tr.last td{background:var(--tint)}
     </section>
 
     <section>
-      <h2><i>4</i>기대효과</h2>
+      <h2 id="s4"><i>4</i>기대효과</h2>
       <div class="effects">
         <div class="eff"><h3>혼자 해내는 힘</h3><p>사전·사후 체크리스트로 혼자 할 수 있는 일 1인 평균 3개 이상 증가, 수료율 80% 이상 (목표)</p></div>
         <div class="eff"><h3>이웃과 소통</h3><p>짝꿍과 단톡방으로 매일 안부를 나누고, 수료 뒤에도 월 1회 자율 모임 유지</p></div>
@@ -137,6 +163,7 @@ tr.last td{background:var(--tint)}
 
 <script>
 {
+  const s = document.getElementById('track');
   const W8 = [
     ["1주","내 폰과 친해지기","글씨 크게, 소리 키우기, 뒤로 가기, 번호 저장","짝꿍에게 전화 한 통"],
     ["2주","카카오톡으로 대화","문자·이모티콘, 마이크로 말해서 글쓰기","단톡방에 매일 아침 인사"],
@@ -145,11 +172,24 @@ tr.last td{background:var(--tint)}
     ["5주","AI로 만들기 + 안전","AI로 손주 축하글 만들기, 가짜 문자 구별","가족에게 축하글 보내기"],
     ["6주","내가 선생님","배운 것 하나를 다른 어르신에게 가르치기","발표회·수료, 월 1회 모임"]
   ];
-  document.getElementById('weeks').innerHTML = W8.map((r,i)=>`<tr${i===5?' class="last"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+  const tb = document.getElementById('weeks');
+  tb.innerHTML = W8.map((r,i)=>`<tr data-w="${i}" tabindex="0"${i===5?' class="last"':''}>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+  let cur = 0;
+  const det = document.getElementById('detail');
+  const pick = (i, scroll) => {
+    cur = i;
+    const w = W8[i];
+    det.innerHTML = `<span class="wk">${w[0]}</span><div><b>주제</b>${w[1]}</div><div><b>직접 해보기</b>${w[2]}</div><div><b>이웃 미션</b>${w[3]}</div>`;
+    tb.querySelectorAll('tr').forEach(tr => tr.classList.toggle('on', +tr.dataset.w === i));
+    s.querySelectorAll('.stn').forEach(g => { const on = +g.dataset.w === i; g.classList.toggle('on', on); g.setAttribute('aria-pressed', on); });
+    if (scroll) det.scrollIntoView({block:'nearest'});
+  };
+  tb.addEventListener('click', e => { const tr = e.target.closest('tr[data-w]'); if (tr) pick(+tr.dataset.w, true); });
+  tb.addEventListener('keydown', e => { const tr = e.target.closest('tr[data-w]'); if (tr && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); pick(+tr.dataset.w, true); } });
+  const pdf = document.getElementById('pdf');
+  fetch(pdf.getAttribute('href'), {method:'HEAD'}).then(r => { if (r.ok) pdf.hidden = false; }).catch(() => {});
 
   const short = ["내 폰과 친해지기","카톡으로 대화","사진 나누기","AI에게 묻기","AI로 만들기·안전","내가 선생님"];
-  const s = document.getElementById('track');
-  const css = getComputedStyle(document.documentElement);
   const draw = () => {
     const W = s.clientWidth, H = s.clientHeight;
     if (!W) return;
@@ -162,8 +202,8 @@ tr.last td{background:var(--tint)}
     const step = trackW / 6;
     for (let i = 0; i < 6; i++) {
       const x = L + step * (i + .5), cy = top + laneH * lanes / 2;
-      g += `<circle cx="${x}" cy="${cy}" r="${narrow?11:14}" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`;
-      g += `<text x="${x}" y="${cy+ (narrow?4:5)}" text-anchor="middle" font-size="${narrow?11:13}" font-weight="700" fill="var(--ink)" style="stroke:none">${i+1}</text>`;
+      g += `<g class="stn${i===cur?' on':''}" data-w="${i}" role="button" tabindex="0" aria-label="${i+1}주 ${short[i]} 보기" aria-pressed="${i===cur}"><circle cx="${x}" cy="${cy}" r="22" fill="transparent" stroke="none"/><circle cx="${x}" cy="${cy}" r="${narrow?11:14}" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`;
+      g += `<text x="${x}" y="${cy+ (narrow?4:5)}" text-anchor="middle" font-size="${narrow?11:13}" font-weight="700" fill="var(--ink)" style="stroke:none">${i+1}</text></g>`;
       g += `<text x="${x}" y="${top-12}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">${i+1}주</text>`;
       if (!narrow) g += `<text x="${x}" y="${bottom+22}" text-anchor="middle" font-size="13" fill="var(--ink)">${short[i]}</text>`;
     }
@@ -179,9 +219,12 @@ tr.last td{background:var(--tint)}
     g += `<text x="${L+4}" y="${H-6}" font-size="12" fill="var(--soft)">${narrow?'':'매주 같은 흐름: 복습 10분 → 새 동작 15분 → 직접 해보기 25분 → 짝꿍에게 알려주기 15분 → 미션 카드'}</text>`;
     s.innerHTML = g;
   };
+  s.addEventListener('click', e => { const g = e.target.closest('.stn'); if (g) pick(+g.dataset.w, false); });
+  s.addEventListener('keydown', e => { const g = e.target.closest('.stn'); if (g && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); pick(+g.dataset.w, false); } });
   const ro = new ResizeObserver(draw);
   ro.observe(s);
   if (document.fonts) document.fonts.ready.then(draw);
+  pick(0, false);
 }
 </script>
 </body>
